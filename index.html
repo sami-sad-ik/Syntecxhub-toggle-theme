@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=EDGE">
+    <link rel="stylesheet" href="style.css">
+    <title>Toggle-theme</title>
+</head>
+
+<body>
+    <div>
+        <button class="btn">theme</button>
+    </div>
+
+    <script>
+        const html = document.querySelector('html')
+        const btn = document.querySelector('.btn')
+        const savedTheme = localStorage.getItem('theme')
+
+        if (savedTheme) {
+            html.setAttribute('data-theme', savedTheme)
+            btn.innerText = savedTheme === "light" ? "Dark" : "Light";
+        } else {
+            html.setAttribute('data-theme', 'light')
+            btn.innerText = 'Dark'
+        }
+
+
+        btn.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme')
+            const newTheme = current === 'light' ? "dark" : "light"
+            html.setAttribute('data-theme', newTheme)
+
+            //save on local storage
+            localStorage.setItem('theme', newTheme)
+            btn.innerText = newTheme === "light" ? "Dark" : "Light";
+        })
+    </script>
+</body>
+
+</html>
